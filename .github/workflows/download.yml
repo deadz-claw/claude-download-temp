@@ -1,0 +1,19 @@
+name: Download Claude Desktop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Claude for macOS
+        run: |
+          curl -L -o Claude.zip "https://downloads.claude.ai/releases/darwin/universal/1.5354.0/Claude-9a9e3d5a4a368f0f49a80dc303b0ed1a18bfedad.zip"
+          ls -lh Claude.zip
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Claude-macOS
+          path: Claude.zip
+          retention-days: 1
